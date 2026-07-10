@@ -1,5 +1,5 @@
-# Docs for the Azure Web Apps Deploy action: https://github.com/Azure/webapps-deploy
-# More GitHub Actions for Azure: https://github.com/Azure/actions
+# Docs for the Azure Web Apps Deploy action:
+# https://github.com/Azure/webapps-deploy
 
 name: Build and deploy WAR app to Azure Web App - library-management-ranjeet
 
@@ -12,52 +12,38 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read #This is required for actions/checkout
 
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up Java version
+      - name: Set up Java 21
         uses: actions/setup-java@v4
         with:
           java-version: '21'
           distribution: 'microsoft'
 
       - name: Build with Maven
-        run: mvn clean install
+        run: mvn clean package
 
-      - name: Upload artifact for deployment job
+      - name: Upload WAR
         uses: actions/upload-artifact@v4
         with:
           name: java-app
-          path: '${{ github.workspace }}/target/*.war'
+          path: target/*.war
 
   deploy:
     runs-on: ubuntu-latest
-    needs: build 
-    permissions:
-      id-token: write #This is required for requesting the JWT
-      contents: read #This is required for actions/checkout
+    needs: build
 
     steps:
-      - name: Download artifact from build job
+      - name: Download WAR
         uses: actions/download-artifact@v4
         with:
           name: java-app
-      
-      - name: Login to Azure
-        uses: azure/login@v2
-        with:
-          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_779B03DA77D04F5EA9BE4B4FEA86CB4B }}
-          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_751F17561DF746E097AB6FB40BAD2D2D }}
-          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_B02BBC360A27491082CA2E07E4D04902 }}
 
       - name: Deploy to Azure Web App
-        id: deploy-to-webapp
         uses: azure/webapps-deploy@v3
         with:
-          app-name: 'library-management-ranjeet'
-          slot-name: 'Production'
-          package: '*.war'
-          
+          app-name: library-management-ranjeet
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          package: "*.war"
