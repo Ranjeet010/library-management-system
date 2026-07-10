@@ -9,7 +9,7 @@ public class DbUtil {
 	private static final String url = "jdbc:mysql://gateway01.ap-southeast-1.prod.aws.tidbcloud.com:4000/library_db?sslMode=VERIFY_IDENTITY";
 
 	private static final String user = "3PM21dLC9gXLDHV.root";
-	private static final String password = "YOUR_TIDB_PASSWORD";
+	private static final String password = "Ks0X2xsBxWAx3iAE";
 
 	static {
 		try {
