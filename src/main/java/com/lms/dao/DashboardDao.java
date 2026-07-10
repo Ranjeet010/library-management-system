@@ -1,0 +1,14 @@
+package com.lms.dao;
+
+import java.util.List;
+
+import com.lms.pojo.AssignBook;
+import com.lms.pojo.Dashboard;
+
+public interface DashboardDao {
+
+    Dashboard getDashboardData();
+
+    List<AssignBook> getRecentIssuedBooks();
+
+}
